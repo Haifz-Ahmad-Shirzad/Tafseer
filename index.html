@@ -1,0 +1,40 @@
+<!doctype html><html dir="rtl" lang="ps"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تفسیر ديوبندي · دېرشمه سیپاره</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16324b;background:#eeeae1;font:17px/1.7 "Segoe UI",Tahoma,sans-serif}header{background:#122e45;color:#fff6de;border-bottom:3px solid #cb984d}header div,nav{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:10px}header div{justify-content:space-between;max-width:1050px;margin:auto}nav{position:sticky;top:0;background:#fffdf7;box-shadow:0 1px 5px #132f4826}a{color:#ffdb97;font-size:15px}button,select,input{font:inherit;border-radius:7px;background:white;border:1px solid #d4ccb8;color:#123450;cursor:pointer;padding:4px 8px}button:hover{background:#f6d595}button:disabled{opacity:.4}input{width:85px}main{overflow:auto;height:calc(100dvh - 138px);text-align:center;direction:ltr}img{display:block;margin:12px auto;background:white;box-shadow:0 2px 14px #132f4826}body{height:100dvh;display:flex;flex-direction:column}main{flex:1}small{color:#ffe7b8}
+</style>
+<header><div><strong>تفسیر ديوبندي · دېرشمه سیپاره</strong><small>۳۷ سورتونه · ۶۰ پاڼې</small><a href="Tafseer-Juz-30.pdf">د سیپارې PDF</a></div></header>
+<nav><select id="list" aria-label="سورت"></select><button id="prev">مخکینۍ</button><label>پاڼه <input type="number" id="page" min="813" max="872"></label><button id="next">بله پاڼه</button><button id="plus">＋</button><button id="minus">−</button><button id="mark">☆</button><select id="marks" aria-label="نښې"></select></nav>
+<main><img id="scan" alt="د تفسیر پاڼه"></main>
+<script>
+const data=[{"surah":78,"name":"النبأ","page":813},{"surah":79,"name":"النازعات","page":817},{"surah":80,"name":"عبس","page":821},{"surah":81,"name":"التكوير","page":824},{"surah":82,"name":"الانفطار","page":827},{"surah":83,"name":"المطففين","page":829},{"surah":84,"name":"الانشقاق","page":833},{"surah":85,"name":"البروج","page":835},{"surah":86,"name":"الطارق","page":838},{"surah":87,"name":"الأعلى","page":839},{"surah":88,"name":"الغاشية","page":841},{"surah":89,"name":"الفجر","page":843},{"surah":90,"name":"البلد","page":847},{"surah":91,"name":"الشمس","page":849},{"surah":92,"name":"الليل","page":850},{"surah":93,"name":"الضحى","page":852},{"surah":94,"name":"الشرح","page":853},{"surah":95,"name":"التين","page":854},{"surah":96,"name":"العلق","page":855},{"surah":97,"name":"القدر","page":857},{"surah":98,"name":"البينة","page":858},{"surah":99,"name":"الزلزال","page":860},{"surah":100,"name":"العاديات","page":861},{"surah":101,"name":"القارعة","page":862},{"surah":102,"name":"التكاثر","page":863},{"surah":103,"name":"العصر","page":864},{"surah":104,"name":"الهمزة","page":865},{"surah":105,"name":"الفيل","page":866},{"surah":106,"name":"قريش","page":867},{"surah":107,"name":"الماعون","page":867},{"surah":108,"name":"الكوثر","page":868},{"surah":109,"name":"الكافرون","page":869},{"surah":110,"name":"النصر","page":869},{"surah":111,"name":"اللهب","page":870},{"surah":112,"name":"الإخلاص","page":871},{"surah":113,"name":"الفلق","page":871},{"surah":114,"name":"الناس","page":872}]
+const el=id=>document.getElementById(id)
+const main=document.querySelector('main')
+let n=813,z=1,stars=[]
+try{n=Number(localStorage.juz30page)||813;stars=JSON.parse(localStorage.juz30stars||'[]')}catch{}
+for(const c of data)el('list').add(new Option(c.surah+' · '+c.name,c.surah))
+function zoom(delta){z=Math.max(1,Math.min(4,z+delta));el('scan').style.width=Math.min(1000,main.clientWidth)*z+'px';main.scrollLeft=main.scrollWidth}
+function show(p,selected){
+ n=Math.min(872,Math.max(813,Math.round(p)||813))
+ el('page').value=n
+ el('scan').src='juz30/page-'+(n-460)+'.jpg'
+ el('scan').alt='پاڼه '+n
+ el('prev').disabled=n===813;el('next').disabled=n===872
+ el('list').value=selected||data.filter(c=>c.page<=n).at(-1).surah
+ el('marks').replaceChildren(new Option('نښې · '+stars.length,''))
+ for(const s of stars)el('marks').add(new Option(s,s))
+ el('mark').textContent=stars.includes(n)?'★':'☆'
+ main.scrollTop=0;zoom(0)
+ try{localStorage.juz30page=n;localStorage.juz30stars=JSON.stringify(stars)}catch{}
+}
+el('page').onchange=e=>show(+e.target.value)
+el('list').onchange=e=>show(data[e.target.value-78].page,e.target.value)
+el('prev').onclick=()=>show(n-1)
+el('next').onclick=()=>show(n+1)
+el('plus').onclick=()=>zoom(.5)
+el('minus').onclick=()=>zoom(-.5)
+el('marks').onchange=e=>{if(e.target.value)show(+e.target.value)}
+el('mark').onclick=()=>{stars=stars.includes(n)?stars.filter(s=>s!==n):[...stars,n].sort();show(n,el('list').value)}
+window.onresize=()=>zoom(0)
+show(n)
+</script></html>
